@@ -1,36 +1,215 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maximum Waves — Free Basic Beta Download</title><style>
-*{box-sizing:border-box}body{margin:0;background:#06111b;color:#f3f8ff;font:16px/1.55 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px 14px}main{width:min(100%,620px);background:#0d2233;border:1px solid #31566e;border-radius:18px;padding:clamp(18px,4vw,35px)}h1{margin:8px 0;line-height:1.12}p{color:#bdd1e4}a{color:#94d4ff}#basic{display:block;background:#11b5ff;padding:14px;text-align:center;border-radius:9px;font-weight:700;text-decoration:none;color:#06111b}small{color:#67d9b3;letter-spacing:1px;font-weight:700}
-.premium{background:linear-gradient(110deg,#091830,#103468);color:white;display:flex;align-items:center;gap:26px;justify-content:space-between;padding:32px clamp(22px,4vw,58px);border-radius:16px}.premium .label{color:#ffcf80;font:bold 12px/1.6 Arial;letter-spacing:1.6px}.premium h2{font-size:clamp(24px,3vw,34px);margin:7px 0 10px}.premium p{color:#c9dcf5;max-width:780px;margin:0}.premium a{color:#b3daff;border:1px solid #6489bd;border-radius:8px;font-weight:600;white-space:nowrap;padding:11px 17px;text-decoration:none}.premium a:hover{background:#174886}@media(max-width:850px){.premium{align-items:flex-start;flex-direction:column;gap:18px}}
-#premium{margin:24px 0;flex-direction:column;align-items:flex-start;gap:14px;padding:20px;font-size:14px}#premium h2{font-size:22px}#premium a{padding:7px 10px}
-</style></head><body><main><small>FREE BASIC BETA · WINDOWS · v0.1.32</small><h1>Maximum Waves</h1>
-<p>Learn Elliott Wave, edit automatic counts and save your charts. Use Yahoo Finance or read-only IBKR data. No brokerage account required.</p>
-<p id="status" role="status">Check GitHub releases for the Basic installer.</p>
-<a id="basic" href="https://github.com/MarkB2026/TraderRepository-Downloads/releases">View GitHub releases ↗</a>
-<aside class="premium" id="premium"><div><div class="label">PREMIUM &nbsp; · &nbsp; COMING SOON</div><h2>Maximum Waves Premium</h2><p>Scan your watchlist for developing wave 4 setups, compare alternate counts and inspect Fibonacci levels for every leg. Manage IBKR paper and live orders directly on the chart.</p></div><a href="index.html#trading">Preview trading &nbsp; →</a></aside>
-<a href="index.html">← Return to Maximum Waves</a></main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maximum Waves — Free Basic Beta Download</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #06111b;
+  color: #f3f8ff;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 14px;
+}
+
+main {
+  width: min(100%, 620px);
+  background: #0d2233;
+  border: 1px solid #31566e;
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 35px);
+}
+
+h1 {
+  margin: 8px 0;
+  line-height: 1.12;
+}
+
+p {
+  color: #bdd1e4;
+}
+
+a {
+  color: #94d4ff;
+}
+
+#basic {
+  display: block;
+  background: #11b5ff;
+  padding: 14px;
+  text-align: center;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #06111b;
+}
+
+#basic:hover {
+  background: #48c7ff;
+}
+
+small {
+  color: #67d9b3;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.premium {
+  background: linear-gradient(110deg, #091830, #103468);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  justify-content: space-between;
+  padding: 32px clamp(22px, 4vw, 58px);
+  border-radius: 16px;
+}
+
+.premium .label {
+  color: #ffcf80;
+  font: bold 12px/1.6 Arial;
+  letter-spacing: 1.6px;
+}
+
+.premium h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 7px 0 10px;
+}
+
+.premium p {
+  color: #c9dcf5;
+  max-width: 780px;
+  margin: 0;
+}
+
+.premium a {
+  color: #b3daff;
+  border: 1px solid #6489bd;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 11px 17px;
+  text-decoration: none;
+}
+
+.premium a:hover {
+  background: #174886;
+}
+
+@media (max-width: 850px) {
+  .premium {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+#premium {
+  margin: 24px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  font-size: 14px;
+}
+
+#premium h2 {
+  font-size: 22px;
+}
+
+#premium a {
+  padding: 7px 10px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+  <small>FREE BASIC BETA · WINDOWS · v0.1.31</small>
+
+  <h1>Maximum Waves</h1>
+
+  <p>
+    Learn Elliott Wave, edit automatic counts and save
+    your charts. Use Yahoo Finance or read-only IBKR
+    data. No brokerage account required.
+  </p>
+
+  <p id="status" role="status">
+    If your download doesn’t start, use the button below.
+  </p>
+
+  <a id="basic"
+     href="https://github.com/MarkB2026/TraderRepository-Downloads/releases/download/Maximum_Waves_Basic_Beta/MaximumWaves_Basic_Beta_v0.1.31.exe">
+    ↓ Download Free Basic Beta v0.1.31
+  </a>
+
+  <aside class="premium" id="premium">
+
+    <div>
+      <div class="label">
+        PREMIUM &nbsp; · &nbsp; COMING SOON
+      </div>
+
+      <h2>Maximum Waves Premium</h2>
+
+      <p>
+        Scan your watchlist for developing wave 4 setups,
+        compare alternate counts and inspect Fibonacci
+        levels for every leg. Manage IBKR paper and live
+        orders directly on the chart.
+      </p>
+    </div>
+
+    <a href="index.html#trading">
+      Preview trading &nbsp; →
+    </a>
+
+  </aside>
+
+  <a href="index.html">
+    ← Return to Maximum Waves
+  </a>
+
+</main>
+
 <script>
-(async()=>{
- const msg=document.getElementById('status'),button=document.getElementById('basic');
- const premium=['premium','platinum'].includes((new URLSearchParams(location.search).get('edition')||'').toLowerCase());
- const intro=premium?'Premium is coming soon. ':'';
- msg.textContent=intro+'Checking for the free Basic installer…';
- const repo='MarkB2026/TraderRepository-Downloads';
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
- try{
-  const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100',{signal:controller.signal});
-  if(!response.ok)throw Error();
-  const releases=await response.json();
-  const asset=releases.filter(r=>!r.draft).flatMap(r=>r.assets||[]).find(a=>
-    /^maximumwaves(?:basic|free)(?:beta)?v?0[.]1[.]32(?:setup)?[.]exe$/i.test(a.name.replace(/[-_ ]/g,'')) &&
-    a.browser_download_url.startsWith('https://github.com/'+repo+'/releases/download/'));
-  if(!asset){msg.textContent=intro+'The Basic v0.1.32 installer is not listed yet. Please check back soon.';return}
-  button.href=asset.browser_download_url;
-  button.textContent='↓ Download Free Basic Beta v0.1.32';
-  msg.textContent=intro+(premium?'You can download Basic below.':'If your download doesn’t start, use the button below.');
-  if(!premium)setTimeout(()=>location.assign(button.href),350);
- }catch{msg.textContent=intro+'We couldn’t check the installer automatically. Look for Maximum Waves Basic v0.1.32 on GitHub.'}
- finally{clearTimeout(timer)}
+(() => {
+  const msg = document.getElementById('status');
+  const button = document.getElementById('basic');
+
+  const edition = (
+    new URLSearchParams(location.search).get('edition') || ''
+  ).toLowerCase();
+
+  const premium = ['premium', 'platinum'].includes(edition);
+
+  if (premium) {
+    msg.textContent =
+      'Premium is coming soon. You can download the free Basic Beta below.';
+    return;
+  }
+
+  msg.textContent =
+    'If your download doesn’t start, use the button below.';
+
+  setTimeout(() => {
+    location.assign(button.href);
+  }, 350);
+
 })();
-</script></body></html>
+</script>
+
+</body>
+</html>
