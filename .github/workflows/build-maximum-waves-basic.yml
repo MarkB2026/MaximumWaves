@@ -1,1 +1,201 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maximum Charts — Free Basic Beta Download</title>
+<style>
+:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06111b;color:#f3f8ff;font:16px/1.6 Segoe UI,Arial,sans-serif}.panel{width:min(520px,calc(100% - 36px));padding:32px;border:1px solid #31566e;border-radius:16px;background:#0d2233;text-align:center;box-sizing:border-box}h1{margin:0 0 6px;font-size:27px}p{color:#b6cddd}.buttons{display:grid;gap:12px;margin:24px 0}.button{display:block;padding:14px;border-radius:9px;background:#11b5ff;color:#04121b;font-weight:800;text-decoration:none}.small{font-size:13px}a{color:#91ddff}.premium{border:1px solid #31566e;border-radius:10px;padding:16px;margin-top:24px}.premium strong{display:block}.premium p{margin:6px 0;font-size:14px}.status{color:#ffbf78;font-size:12px;font-weight:800;letter-spacing:1px}.release{color:#67d9b3;font-size:12px;font-weight:800;letter-spacing:1px}
+</style>
+</head>
+<body><main class="panel"><div class="release">NOW RELEASED · FREE BASIC BETA</div><h1>Maximum Charts</h1><p>Unlimited indicators. Full pattern recognition. No subscriptions. No brokerage account required.</p><p id="status" role="status">Download your free Windows installer below.</p><div class="buttons">
+<a id="basic" class="button" href="https://github.com/MarkB2026/TraderRepository-Downloads/releases/download/maximumcharts-basic-v1.0.0/MaximumCharts_Free_Beta_v0.5.9.126.exe">⬇ Download FREE Basic Beta v0.5.9.126</a></div><p class="small" id="fallback">If the download does not begin, click the installer button above.</p><div class="premium"><span class="status">PRE-BETA · NOT YET AVAILABLE</span><strong>Maximum Charts Premium</strong><p>Add live trading with Interactive Brokers (IBKR).</p></div><p class="small">Basic includes all available charting and visual trade planning tools. Broker order execution is excluded.</p><p class="small"><a href="https://maximumcharts.com/">← Return to Maximum Charts</a></p></main>
+<script>
+(function(){
+ const params=new URLSearchParams(window.location.search);
+ const premium=(params.get('edition')||'basic').toLowerCase()==='premium'||(params.get('edition')||'').toLowerCase()==='platinum';
+ const chosen=document.getElementById('basic');
+ if(premium){
+  document.getElementById('status').textContent='Premium live trading is not yet available. You can download the Free Basic Beta below.';
+  document.getElementById('fallback').hidden=true;
+  return;
+ }
+ document.getElementById('status').textContent='Preparing your Free Basic Beta Windows installer…';
+ window.addEventListener('load',function(){window.setTimeout(function(){window.location.assign(chosen.href)},350)});
+})();
+</script>
+</body></html>
+
+Pasted text(20261218-122458).txt
+Document
+YOu can add the pemrium banner too
+
+Maximum_Waves_Website_v0_1_32.zip
+
+Includes both updated files.
+
+index.html — Free Basic download buttons, Premium coming-soon banner and existing interactive chart demo.
+download.html — Automatic installer download, Premium banner and fallback link.
+The Premium banner promotes the Wave 4 scanner, Fibonacci data sheets, alternate counts and IBKR trading.
+
+Still required: Publish the Windows installer to TraderRepository-Downloads as MaximumWaves_Basic_Beta_v0.1.32.exe.
+
+Both pages passed desktop and mobile browser tests. Live installer availability remains unverified.
+
+I also need the create new file path for workflow yml etc
+
+1. GitHub — Create new file
+Paste this into the filename box in your private build repository.
+
+.github/workflows/build-maximum-waves-basic.yml
+2. Workflow contents
+build-maximum-waves-basic.yml
+
+Copy the contents into GitHub and commit.
+
+3. Upload the source ZIP
+Place this in the repository root.
+
+Maximum_Waves_Basic_Beta_v0_1_32.zip
+4. Run the build
+Actions → Build Maximum Waves Basic Beta → Run workflow
+
+The workflow creates a draft release containing:
+
+MaximumWaves_Basic_Beta_v0.1.32.exe
+5. Publish the installer
+Upload the EXE to TraderRepository-Downloads under a new public release.
+
+Suggested release tag:
+
+maximumwaves-basic-v1.0.0
+Your new download page will automatically detect the installer.
+
+The workflow YAML and source archive structure have been validated. The Windows build still needs to run on GitHub Actions.
+
+Is the yml using py installer to protect the files?
+
+Yes, the YAML uses PyInstaller and Inno Setup. However, the protection is limited.
+
+Component	Protection
+Python source files	Compiled to bytecode
+Python algorithms	Potentially decompilable
+JavaScript	Readable
+CSS	Readable
+Premium trading engine	Completely excluded
+Premium scanner	Completely excluded
+PyInstaller packages Python into an executable, but determined users can potentially recover its logic. 
+
+My main concern with Maximum Waves is that much of your Elliott Wave detection logic runs in JavaScript, which users can inspect through their browser.
+
+For stronger protection, I would recommend:
+
+Cython for proprietary Python algorithms.
+JavaScript obfuscation and minification.
+Moving proprietary wave detection into compiled backend modules.
+Retaining PyInstaller and Inno Setup for distribution.
+I'd consider doing this before publicly releasing Maximum Waves, particularly given the work you've put into the Elliott Wave engine.
+
+
+
+
+
+name: Build Maximum Waves Basic Beta
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  VERSION: '0.1.32'
+  APP_ROOT: source/Maximum_Waves_Basic_Beta
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract Basic source
+        run: |
+          $archive = 'Maximum_Waves_Basic_Beta_v' + $env:VERSION.Replace('.', '_') + '.zip'
+          if (!(Test-Path $archive)) { throw "Missing source archive at repository root: $archive" }
+          Expand-Archive -LiteralPath $archive -DestinationPath source -Force
+          foreach ($file in 'Maximum_Waves_Basic.py','wave_studio.css','wave_studio.js','requirements.txt','BROKER/chart_data.py','pattern_engine/registry.py') {
+            if (!(Test-Path "$env:APP_ROOT/$file")) { throw "Missing $file" }
+          }
+          if (Test-Path "$env:APP_ROOT/BROKER/wave_orders.py") { throw 'Unexpected order engine in Basic' }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and run unit tests
+        working-directory: ${{ env.APP_ROOT }}
+        run: |
+          python -m pip install -r requirements.txt "pyinstaller>=6,<7"
+          if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          python -c "import os, Maximum_Waves_Basic as m; assert m.EDITION == 'BASIC' and m.APP_VERSION == os.environ['VERSION']"
+          if ($LASTEXITCODE) { throw 'Wrong edition or version' }
+          python -m unittest discover -s tests
+          if ($LASTEXITCODE) { throw 'Unit tests failed' }
+
+      - name: Package Windows application
+        working-directory: ${{ env.APP_ROOT }}
+        run: |
+          python -m PyInstaller --clean --noconfirm --onedir --console --name MaximumWavesBasic --paths . --collect-all ib_insync --collect-all tzdata --collect-submodules pattern_engine --add-data "wave_studio.js;." --add-data "wave_studio.css;." Maximum_Waves_Basic.py
+          if ($LASTEXITCODE -or !(Test-Path 'dist/MaximumWavesBasic/MaximumWavesBasic.exe')) { throw 'PyInstaller failed' }
+
+      - name: Build Windows installer
+        working-directory: ${{ env.APP_ROOT }}
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE) { throw 'Inno Setup installation failed' }
+          }
+          @'
+          [Setup]
+          AppId={{8D66108C-C7A9-4F12-809F-B1AF6CA52B96}
+          AppName=Maximum Waves Basic Beta
+          AppVersion={#Version}
+          DefaultDirName={localappdata}\Programs\Maximum Waves Basic
+          DefaultGroupName=Maximum Waves Basic
+          PrivilegesRequired=lowest
+          OutputDir=installer
+          OutputBaseFilename=MaximumWaves_Basic_Beta_v{#Version}
+          Compression=lzma
+          SolidCompression=yes
+          WizardStyle=modern
+          UninstallDisplayIcon={app}\MaximumWavesBasic.exe
+          [Files]
+          Source: "dist\MaximumWavesBasic\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+          [Tasks]
+          Name: "desktopicon"; Description: "Create a desktop shortcut"
+          [Icons]
+          Name: "{group}\Maximum Waves Basic"; Filename: "{app}\MaximumWavesBasic.exe"
+          Name: "{autodesktop}\Maximum Waves Basic"; Filename: "{app}\MaximumWavesBasic.exe"; Tasks: desktopicon
+          [Run]
+          Filename: "{app}\MaximumWavesBasic.exe"; Description: "Launch Maximum Waves Basic"; Flags: nowait postinstall skipifsilent
+          '@ | Set-Content -Encoding utf8 'basic.iss'
+          & $compiler "/DVersion=$env:VERSION" basic.iss
+          if ($LASTEXITCODE) { throw 'Installer build failed' }
+          $file = "installer/MaximumWaves_Basic_Beta_v$env:VERSION.exe"
+          if (!(Test-Path $file)) { throw 'Installer missing' }
+
+      - name: Create draft release in the build repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file = "$env:APP_ROOT/installer/MaximumWaves_Basic_Beta_v$env:VERSION.exe"
+          $tag = "maximumwaves-basic-build-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          gh release create $tag $file --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Maximum Waves Basic Beta v$env:VERSION" --notes "Free Windows beta with editable Elliott Wave analysis, Fibonacci annotations, illustrated lessons and saved charts. Optional read-only IBKR data. No order execution." --draft
+          if ($LASTEXITCODE) { throw 'Draft release creation failed' }
+
+
